@@ -1,7 +1,8 @@
-package mk.ukim.finki.wp2026.repository;
+package mk.ukim.finki.wp2026.repository.impl;
 
 import mk.ukim.finki.wp2026.bootstrap.DataHolder;
 import mk.ukim.finki.wp2026.model.Category;
+import mk.ukim.finki.wp2026.repository.CategoryRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.Optional;
 
 // Repository for handling the in-memory storage of categories
 @Repository
-public class InMemoryCategoryRepository {
+public class InMemoryCategoryRepositoryImpl implements CategoryRepository {
     public Category save(Category category) {
         // Remove any existing category with the same name before adding (prevents duplicates)
         // Note: We're using names as identifiers for simplicity

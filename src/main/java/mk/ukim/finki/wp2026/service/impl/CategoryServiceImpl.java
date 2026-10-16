@@ -1,7 +1,7 @@
 package mk.ukim.finki.wp2026.service.impl;
 
 import mk.ukim.finki.wp2026.model.Category;
-import mk.ukim.finki.wp2026.repository.InMemoryCategoryRepository;
+import mk.ukim.finki.wp2026.repository.CategoryRepository;
 import mk.ukim.finki.wp2026.service.CategoryService;
 import org.springframework.stereotype.Service;
 
@@ -9,9 +9,9 @@ import java.util.List;
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
-    private final InMemoryCategoryRepository categoryRepository;
+    private final CategoryRepository categoryRepository;
 
-    public CategoryServiceImpl(InMemoryCategoryRepository categoryRepository) {
+    public CategoryServiceImpl(CategoryRepository categoryRepository) {
         this.categoryRepository = categoryRepository;
     }
 
