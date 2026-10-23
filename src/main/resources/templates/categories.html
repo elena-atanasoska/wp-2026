@@ -17,6 +17,18 @@
     <th:block th:text="'User Agent: ' + ${userAgent}"/>
 </p>
 
+<th:block th:if="${session.user}">
+    <h2>Info about user</h2>
+    <div th:text="${session.user.username}"></div>
+    <div th:text="${session.user.name}"></div>
+    <div th:text="${session.user.surname}"></div>
+
+    <div>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</th:block>
+
+
 <h3>
     Categories:
 </h3>
