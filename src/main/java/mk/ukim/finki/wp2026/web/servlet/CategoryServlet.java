@@ -37,6 +37,12 @@ public class CategoryServlet extends HttpServlet {
         context.setVariable("categories", this.categoryService.listCategories());
         context.setVariable("errorMessage", req.getParameter("errorMessage"));
 
+        // Update and retrieve the user views count from the servlet context
+        Integer userViews = (Integer) getServletContext().getAttribute("userViews");
+        userViews = userViews + 1;
+        getServletContext().setAttribute("userViews", userViews);
+        context.setVariable("userViews", userViews);
+
         springTemplateEngine.process("categories.html", context, resp.getWriter());
     }
 
