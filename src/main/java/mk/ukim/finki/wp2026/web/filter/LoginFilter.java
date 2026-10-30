@@ -16,7 +16,7 @@ import java.util.List;
 // Multiple paths can be ignored by separating them with commas, e.g. "/login, /register, /css"
 @WebFilter(filterName = "auth-filter", urlPatterns = "/*",
         dispatcherTypes = {DispatcherType.REQUEST, DispatcherType.FORWARD},
-        initParams = @WebInitParam(name = "ignore-paths", value = "/, /home, /login, /register, /servlet/login")
+        initParams = @WebInitParam(name = "ignore-paths", value = "/, /home, /login, /register, /servlet/login, /api")
 )
 
 public class LoginFilter implements Filter {
