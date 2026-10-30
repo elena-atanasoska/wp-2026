@@ -20,7 +20,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public User login(String username, String password) {
         // Business logic rule: username and password cannot be null or empty
-        if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
+        if (username == null || username.isBlank() || password == null || password.isBlank()) {
             throw new InvalidArgumentsException();
         }
 
@@ -31,11 +31,11 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public User register(String username, String password, String repeatPassword, String name, String surname) {
         // Business logic rule: none of the fields can be null or empty
-        if (username == null || username.isEmpty() ||
-                password == null || password.isEmpty() ||
-                repeatPassword == null || repeatPassword.isEmpty() ||
-                name == null || name.isEmpty() ||
-                surname == null || surname.isEmpty()
+        if (username == null || username.isBlank() ||
+                password == null || password.isBlank() ||
+                repeatPassword == null || repeatPassword.isBlank() ||
+                name == null || name.isBlank() ||
+                surname == null || surname.isBlank()
         ) {
             throw new InvalidArgumentsException();
         }

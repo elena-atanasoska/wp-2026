@@ -1,6 +1,8 @@
 package mk.ukim.finki.wp2026.service.impl;
 
 import mk.ukim.finki.wp2026.model.Category;
+import mk.ukim.finki.wp2026.model.exceptions.CategoryNotFoundException;
+import mk.ukim.finki.wp2026.model.exceptions.InvalidArgumentsException;
 import mk.ukim.finki.wp2026.repository.CategoryRepository;
 import mk.ukim.finki.wp2026.service.CategoryService;
 import org.springframework.stereotype.Service;
@@ -21,10 +23,16 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    public Category findById(Long id) {
+        return this.categoryRepository.findById(id)
+                .orElseThrow(() -> new CategoryNotFoundException(id));
+    }
+
+    @Override
     public Category create(String name, String description) {
         // Business rule: name and description cannot be null or empty
-        if (name == null || name.isEmpty() || description == null || description.isEmpty()) {
-            throw new IllegalArgumentException();
+        if (name == null || name.isBlank() || description == null || description.isBlank()) {
+            throw new InvalidArgumentsException();
         }
 
         Category category = new Category(name, description);
@@ -33,20 +41,22 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public Category update(String name, String description) {
+    public Category update(Long id, String name, String description) {
         // Business rule: name and description cannot be null or empty
-        if (name == null || name.isEmpty() || description == null || description.isEmpty()) {
-            throw new IllegalArgumentException();
+        if (name == null || name.isBlank() || description == null || description.isBlank()) {
+            throw new InvalidArgumentsException();
         }
 
-        Category category = new Category(name, description);
+        Category category = findById(id);
+        category.setName(name);
+        category.setDescription(description);
 
         return this.categoryRepository.save(category);
     }
 
     @Override
-    public void delete(String name) {
-        this.categoryRepository.delete(name);
+    public void delete(Long id) {
+        this.categoryRepository.delete(id);
     }
 
     @Override

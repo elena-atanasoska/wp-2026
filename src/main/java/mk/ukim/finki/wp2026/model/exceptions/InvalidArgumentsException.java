@@ -4,4 +4,8 @@ public class InvalidArgumentsException extends RuntimeException {
     public InvalidArgumentsException() {
         super("Please fill in all required fields.");
     }
+
+    public InvalidArgumentsException(String message){
+        super(message);
+    }
 }

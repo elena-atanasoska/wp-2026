@@ -1,0 +1,111 @@
+package mk.ukim.finki.wp2026.service.impl;
+
+import mk.ukim.finki.wp2026.model.Category;
+import mk.ukim.finki.wp2026.model.Manufacturer;
+import mk.ukim.finki.wp2026.model.Product;
+import mk.ukim.finki.wp2026.model.enums.ProductLevel;
+import mk.ukim.finki.wp2026.model.exceptions.InvalidArgumentsException;
+import mk.ukim.finki.wp2026.model.exceptions.ProductNotFoundException;
+import mk.ukim.finki.wp2026.repository.ProductRepository;
+import mk.ukim.finki.wp2026.service.CategoryService;
+import mk.ukim.finki.wp2026.service.ManufacturerService;
+import mk.ukim.finki.wp2026.service.ProductService;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ProductServiceImpl implements ProductService {
+    private final ProductRepository productRepository;
+    private final CategoryService categoryService;
+    private final ManufacturerService manufacturerService;
+
+    public ProductServiceImpl(ProductRepository productRepository,
+                              CategoryService categoryService,
+                              ManufacturerService manufacturerService) {
+        this.productRepository = productRepository;
+        this.categoryService = categoryService;
+        this.manufacturerService = manufacturerService;
+    }
+
+    @Override
+    public List<Product> listProducts() {
+        return this.productRepository.findAll();
+    }
+
+    @Override
+    public Product findById(Long id) {
+        return this.productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
+    }
+
+    @Override
+    public Product create(String name, Double price, Integer quantity, ProductLevel level, Long categoryId, Long manufacturerId) {
+        if (name == null || name.isBlank() ||
+                price == null ||
+                quantity == null ||
+                level == null ||
+                categoryId == null ||
+                manufacturerId == null) {
+            throw new InvalidArgumentsException();
+        }
+
+        if (price <= 0) {
+            throw new InvalidArgumentsException("Price must be greater than zero.");
+        }
+
+        if (quantity < 0) {
+            throw new InvalidArgumentsException("Quantity cannot be negative.");
+        }
+
+        Category category = this.categoryService.findById(categoryId);
+        Manufacturer manufacturer = this.manufacturerService.findById(manufacturerId);
+
+        Product product = new Product(name, price, quantity, level, category, manufacturer);
+
+        return this.productRepository.save(product);
+    }
+
+    @Override
+    public Product update(Long id, String name, Double price, Integer quantity, ProductLevel level, Long categoryId, Long manufacturerId) {
+        if (name == null || name.isBlank() ||
+                price == null ||
+                quantity == null ||
+                level == null ||
+                categoryId == null ||
+                manufacturerId == null) {
+            throw new InvalidArgumentsException();
+        }
+
+        if (price <= 0) {
+            throw new InvalidArgumentsException("Price must be greater than zero.");
+        }
+
+        if (quantity < 0) {
+            throw new InvalidArgumentsException("Quantity cannot be negative.");
+        }
+
+        Product product = findById(id);
+        Category category = this.categoryService.findById(categoryId);
+        Manufacturer manufacturer = this.manufacturerService.findById(manufacturerId);
+
+        product.setName(name);
+        product.setPrice(price);
+        product.setQuantity(quantity);
+        product.setLevel(level);
+        product.setCategory(category);
+        product.setManufacturer(manufacturer);
+
+        return this.productRepository.save(product);
+    }
+
+    @Override
+    public void delete(Long id) {
+        this.productRepository.delete(id);
+    }
+
+    @Override
+    public List<Product> searchProducts(String text) {
+        return this.productRepository.search(text);
+    }
+}

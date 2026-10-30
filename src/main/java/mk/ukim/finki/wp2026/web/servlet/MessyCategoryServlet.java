@@ -38,7 +38,7 @@ public class MessyCategoryServlet extends HttpServlet {
     }
 
     private void addCategory(String name, String description) {
-        if (name == null || name.isEmpty() || description == null || description.isEmpty()) {
+        if (name == null || name.isBlank() || description == null || description.isBlank()) {
             return;
         }
 
