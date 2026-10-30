@@ -5,6 +5,7 @@ import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.annotation.WebInitParam;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import mk.ukim.finki.wp2026.model.User;
 
 import java.io.IOException;
@@ -15,7 +16,7 @@ import java.util.List;
 // Multiple paths can be ignored by separating them with commas, e.g. "/login, /register, /css"
 @WebFilter(filterName = "auth-filter", urlPatterns = "/*",
         dispatcherTypes = {DispatcherType.REQUEST, DispatcherType.FORWARD},
-        initParams = @WebInitParam(name = "ignore-paths", value = "/login")
+        initParams = @WebInitParam(name = "ignore-paths", value = "/, /home, /login, /register, /servlet/login")
 )
 
 public class LoginFilter implements Filter {
@@ -42,7 +43,8 @@ public class LoginFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) servletRequest;
         HttpServletResponse resp = (HttpServletResponse) servletResponse;
 
-        User loggedInUser = (User) req.getSession().getAttribute("user");
+        HttpSession session = req.getSession(false);
+        User loggedInUser = session != null ? (User) session.getAttribute("user") : null;
 
         String path = req.getServletPath();
 
