@@ -68,7 +68,7 @@ public class MessyCategoryServlet extends HttpServlet {
         context.setVariable("userAgent", req.getHeader("user-agent"));
         context.setVariable("categories", categories);
 
-        springTemplateEngine.process("categories.html", context, resp.getWriter());
+        springTemplateEngine.process("servlet/categories.html", context, resp.getWriter());
     }
 
     @Override

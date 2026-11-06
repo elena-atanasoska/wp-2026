@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manufacturer</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">WEB PROGRAMMING SHOP</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/products}">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/categories}">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/manufacturers}">Manufacturers</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center" th:if="${session.user}">
+                    <span class="navbar-text me-3" th:text="${session.user.name} + ' ' + ${session.user.surname}"></span>
+                    <a class="btn btn-outline-light btn-sm me-2" th:href="@{/shopping-cart}">
+                        <i class="bi bi-cart"></i> Shopping cart
+                    </a>
+                    <a class="btn btn-light btn-sm" th:href="@{/logout}">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+
+                <div class="d-flex" th:unless="${session.user}">
+                    <a class="btn btn-light btn-sm" th:href="@{/login}">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container my-4">
+    <h1 class="mb-4" th:text="${manufacturer} ? 'Edit manufacturer' : 'Add new manufacturer'"></h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+            <form method="post" th:action="${manufacturer} ? @{/manufacturers/{id}(id=${manufacturer.id})} : @{/manufacturers}">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" name="name"
+                           th:value="${manufacturer?.name}" required autofocus placeholder="Enter manufacturer name">
+                </div>
+
+                <div class="mb-3">
+                    <label for="address" class="form-label">Address</label>
+                    <input type="text" class="form-control" id="address" name="address"
+                           th:value="${manufacturer?.address}" required placeholder="Enter address">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <a class="btn btn-secondary" th:href="@{/manufacturers}">Back</a>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="py-4 mt-5 border-top text-center text-body-secondary">
+    WEB PROGRAMMING SHOP
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

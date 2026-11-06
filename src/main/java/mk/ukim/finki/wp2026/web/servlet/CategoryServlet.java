@@ -44,7 +44,7 @@ public class CategoryServlet extends HttpServlet {
         getServletContext().setAttribute("userViews", userViews);
         context.setVariable("userViews", userViews);
 
-        springTemplateEngine.process("categories.html", context, resp.getWriter());
+        springTemplateEngine.process("servlet/categories.html", context, resp.getWriter());
     }
 
     @Override
