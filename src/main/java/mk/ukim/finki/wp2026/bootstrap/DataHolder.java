@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import mk.ukim.finki.wp2026.model.Category;
 import mk.ukim.finki.wp2026.model.Manufacturer;
 import mk.ukim.finki.wp2026.model.Product;
+import mk.ukim.finki.wp2026.model.ShoppingCart;
 import mk.ukim.finki.wp2026.model.User;
 import mk.ukim.finki.wp2026.model.enums.ProductLevel;
 import mk.ukim.finki.wp2026.repository.CategoryRepository;
@@ -24,6 +25,7 @@ public class DataHolder {
     public static List<Manufacturer> manufacturers = null;
     public static List<Product> products = null;
     public static List<User> users = null;
+    public static List<ShoppingCart> shoppingCarts = null;
 
     private final CategoryRepository categoryRepository;
     private final ManufacturerRepository manufacturerRepository;
@@ -38,6 +40,7 @@ public class DataHolder {
         manufacturers = new ArrayList<>();
         products = new ArrayList<>();
         users = new ArrayList<>();
+        shoppingCarts = new ArrayList<>();
 
         this.categoryRepository.save(new Category("Movies", "Movies Category"));
         this.categoryRepository.save(new Category("Books", "Books Category"));
