@@ -11,4 +11,6 @@ public interface ShoppingCartService {
     List<Product> listAllProductsInShoppingCart(Long cartId);
 
     ShoppingCart addProductToShoppingCart(String username, Long productId);
+
+    Double getTotalPrice(Long cartId);
 }

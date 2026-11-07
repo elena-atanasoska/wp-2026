@@ -9,8 +9,10 @@ import mk.ukim.finki.wp2026.model.exceptions.ShoppingCartNotFoundException;
 import mk.ukim.finki.wp2026.model.exceptions.UserNotFoundException;
 import mk.ukim.finki.wp2026.repository.ShoppingCartRepository;
 import mk.ukim.finki.wp2026.repository.UserRepository;
+import mk.ukim.finki.wp2026.service.PriceCalculator;
 import mk.ukim.finki.wp2026.service.ProductService;
 import mk.ukim.finki.wp2026.service.ShoppingCartService;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,13 +22,20 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
     private final ShoppingCartRepository shoppingCartRepository;
     private final UserRepository userRepository;
     private final ProductService productService;
+    private final PriceCalculator priceCalculator;
 
+    // There are two PriceCalculator beans, so Spring must be told which one to inject:
+    // 1. Neither has @Primary and there is no @Qualifier -> the app doesn't start ("required a single bean, but 2 were found").
+    // 2. RegularPriceCalculator has @Primary -> it is injected by default.
+    // 3. @Qualifier asks for a bean by name and wins over @Primary -> here the cart uses the discount calculator.
     public ShoppingCartServiceImpl(ShoppingCartRepository shoppingCartRepository,
                                    UserRepository userRepository,
-                                   ProductService productService) {
+                                   ProductService productService,
+                                   @Qualifier("levelDiscountPriceCalculator") PriceCalculator priceCalculator) {
         this.shoppingCartRepository = shoppingCartRepository;
         this.userRepository = userRepository;
         this.productService = productService;
+        this.priceCalculator = priceCalculator;
     }
 
     @Override
@@ -59,5 +68,10 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         shoppingCart.getProducts().add(product);
 
         return this.shoppingCartRepository.save(shoppingCart);
+    }
+
+    @Override
+    public Double getTotalPrice(Long cartId) {
+        return this.priceCalculator.calculateTotal(listAllProductsInShoppingCart(cartId));
     }
 }

@@ -52,6 +52,7 @@ public class DataHolder {
 
         this.productRepository.save(new Product("Sneakers 1", 4300.00, 5, ProductLevel.NORMAL, clothes, nike));
         this.productRepository.save(new Product("Sneakers 2", 6300.00, 5, ProductLevel.SILVER, clothes, nike));
+        this.productRepository.save(new Product("Sneakers 3", 2500.00, 10, ProductLevel.DISCOUNT, clothes, nike));
 
         this.userRepository.save(new User("elena.atanasoska", "ea", "Elena", "Atanasoska"));
         this.userRepository.save(new User("darko.sasanski", "ds", "Darko", "Sasanski"));

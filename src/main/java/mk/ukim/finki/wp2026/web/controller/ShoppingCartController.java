@@ -28,6 +28,7 @@ public class ShoppingCartController {
         ShoppingCart shoppingCart = this.shoppingCartService.getActiveShoppingCart(user.getUsername());
 
         model.addAttribute("products", this.shoppingCartService.listAllProductsInShoppingCart(shoppingCart.getId()));
+        model.addAttribute("total", this.shoppingCartService.getTotalPrice(shoppingCart.getId()));
         return "shopping-cart";
     }
 

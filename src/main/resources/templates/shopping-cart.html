@@ -57,6 +57,7 @@
             <tr>
                 <th scope="col">Product name</th>
                 <th scope="col">Price</th>
+                <th scope="col">Level</th>
                 <th scope="col">Manufacturer</th>
                 <th scope="col">Category</th>
             </tr>
@@ -65,10 +66,18 @@
             <tr th:each="product : ${products}">
                 <td th:text="${product.name}"></td>
                 <td th:text="${#numbers.formatDecimal(product.price, 1, 2)}"></td>
+                <td th:text="${product.level}"></td>
                 <td th:text="${product.manufacturer?.name ?: 'No manufacturer'}"></td>
                 <td th:text="${product.category?.name ?: 'No category'}"></td>
             </tr>
             </tbody>
+            <tfoot>
+            <tr>
+                <th scope="row">Total</th>
+                <th th:text="${#numbers.formatDecimal(total, 1, 2)}"></th>
+                <th colspan="3"></th>
+            </tr>
+            </tfoot>
         </table>
     </div>
 
