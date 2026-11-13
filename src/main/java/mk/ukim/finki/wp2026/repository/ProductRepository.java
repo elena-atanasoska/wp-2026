@@ -1,18 +1,12 @@
 package mk.ukim.finki.wp2026.repository;
 
 import mk.ukim.finki.wp2026.model.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
-public interface ProductRepository {
-    Product save(Product product);
-
-    List<Product> findAll();
-
-    Optional<Product> findById(Long id);
-
-    List<Product> search(String text);
-
-    void delete(Long id);
+@Repository
+public interface ProductRepository extends JpaRepository<Product, Long> {
+    List<Product> findAllByNameContaining(String name);
 }

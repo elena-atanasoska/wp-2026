@@ -40,9 +40,9 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
 
     @Override
     public ShoppingCart getActiveShoppingCart(String username) {
-        return this.shoppingCartRepository.findByUsernameAndStatus(username, ShoppingCartStatus.CREATED)
+        return this.shoppingCartRepository.findByUserUsernameAndStatus(username, ShoppingCartStatus.CREATED)
                 .orElseGet(() -> {
-                    User user = this.userRepository.findByUsername(username)
+                    User user = this.userRepository.findById(username)
                             .orElseThrow(() -> new UserNotFoundException(username));
                     return this.shoppingCartRepository.save(new ShoppingCart(user));
                 });

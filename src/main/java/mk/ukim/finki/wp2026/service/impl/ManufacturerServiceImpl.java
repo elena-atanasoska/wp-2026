@@ -54,11 +54,11 @@ public class ManufacturerServiceImpl implements ManufacturerService {
 
     @Override
     public void delete(Long id) {
-        this.manufacturerRepository.delete(id);
+        this.manufacturerRepository.deleteById(id);
     }
 
     @Override
     public List<Manufacturer> searchManufacturers(String text) {
-        return this.manufacturerRepository.search(text);
+        return this.manufacturerRepository.findAllByNameContainingOrAddressContaining(text, text);
     }
 }

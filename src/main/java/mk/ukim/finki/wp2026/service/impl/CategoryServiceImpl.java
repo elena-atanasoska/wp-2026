@@ -56,12 +56,12 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public void delete(Long id) {
-        this.categoryRepository.delete(id);
+        this.categoryRepository.deleteById(id);
     }
 
     @Override
     public List<Category> searchCategories(String text) {
-        return this.categoryRepository.search(text);
+        return this.categoryRepository.findAllByNameContainingOrDescriptionContaining(text, text);
     }
 }
 

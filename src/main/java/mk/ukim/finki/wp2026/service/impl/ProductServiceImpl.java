@@ -101,11 +101,11 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public void delete(Long id) {
-        this.productRepository.delete(id);
+        this.productRepository.deleteById(id);
     }
 
     @Override
     public List<Product> searchProducts(String text) {
-        return this.productRepository.search(text);
+        return this.productRepository.findAllByNameContaining(text);
     }
 }
