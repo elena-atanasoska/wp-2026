@@ -13,3 +13,4 @@
 3. [Exercise 3 – Sessions, Filters & Listeners](./exercises/Exercise3.md)
 4. [Exercise 4 – Spring MVC Controllers & REST](./exercises/Exercise4.md)
 5. [Exercise 5 – Service Layer & Dependency Injection](./exercises/Exercise5.md)
+6. [Exercise 6 – Database, Spring Data JPA & Profiles](./exercises/Exercise6.md)
