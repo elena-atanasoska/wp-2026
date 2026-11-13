@@ -11,9 +11,11 @@ import mk.ukim.finki.wp2026.repository.CategoryRepository;
 import mk.ukim.finki.wp2026.repository.ManufacturerRepository;
 import mk.ukim.finki.wp2026.repository.ProductRepository;
 import mk.ukim.finki.wp2026.repository.UserRepository;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 @Component
+@Profile("dev")
 @AllArgsConstructor
 public class DataHolder {
     private final CategoryRepository categoryRepository;
