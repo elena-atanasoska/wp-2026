@@ -1,5 +1,6 @@
 package mk.ukim.finki.wp2026.web.controller;
 
+import mk.ukim.finki.wp2026.model.Category;
 import mk.ukim.finki.wp2026.model.exceptions.InvalidArgumentsException;
 import mk.ukim.finki.wp2026.service.CategoryService;
 import org.springframework.stereotype.Controller;
@@ -9,6 +10,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/categories")
@@ -20,8 +23,16 @@ public class CategoryController {
     }
 
     @GetMapping
-    public String getCategoryPage(Model model) {
-        model.addAttribute("categories", this.categoryService.listCategories());
+    public String getCategoryPage(@RequestParam(required = false) String search, Model model) {
+        List<Category> categories;
+        if (search != null && !search.isBlank()) {
+            categories = this.categoryService.searchCategories(search);
+        } else {
+            categories = this.categoryService.listCategories();
+        }
+
+        model.addAttribute("categories", categories);
+        model.addAttribute("search", search);
         return "categories";
     }
 

@@ -59,6 +59,6 @@ public class ManufacturerServiceImpl implements ManufacturerService {
 
     @Override
     public List<Manufacturer> searchManufacturers(String text) {
-        return this.manufacturerRepository.findAllByNameContainingOrAddressContaining(text, text);
+        return this.manufacturerRepository.findAllByNameContainingIgnoreCaseOrAddressContainingIgnoreCase(text, text);
     }
 }

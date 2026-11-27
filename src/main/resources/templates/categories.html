@@ -53,6 +53,18 @@
 <main class="container my-4">
     <h1 class="mb-4">All categories</h1>
 
+    <form class="row g-2 mb-4" th:action="@{/categories}" method="get">
+        <div class="col-sm-8 col-md-6">
+            <input type="text" class="form-control" name="search" th:value="${search}"
+                   placeholder="Search categories by name or description">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-secondary">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </form>
+
     <div class="alert alert-info" th:if="${categories.isEmpty()}">No categories found.</div>
 
     <div class="table-responsive" th:unless="${categories.isEmpty()}">

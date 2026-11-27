@@ -61,7 +61,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public List<Category> searchCategories(String text) {
-        return this.categoryRepository.findAllByNameContainingOrDescriptionContaining(text, text);
+        return this.categoryRepository.findAllByNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(text, text);
     }
 }
 

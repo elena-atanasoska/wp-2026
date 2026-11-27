@@ -106,6 +106,6 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> searchProducts(String text) {
-        return this.productRepository.findAllByNameContaining(text);
+        return this.productRepository.findAllByNameContainingIgnoreCase(text);
     }
 }

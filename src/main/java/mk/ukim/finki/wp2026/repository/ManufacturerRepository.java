@@ -11,5 +11,5 @@ import java.util.Optional;
 public interface ManufacturerRepository extends JpaRepository<Manufacturer, Long> {
     Optional<Manufacturer> findByName(String name);
 
-    List<Manufacturer> findAllByNameContainingOrAddressContaining(String name, String address);
+    List<Manufacturer> findAllByNameContainingIgnoreCaseOrAddressContainingIgnoreCase(String name, String address);
 }

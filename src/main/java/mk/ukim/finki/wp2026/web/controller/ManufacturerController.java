@@ -1,5 +1,6 @@
 package mk.ukim.finki.wp2026.web.controller;
 
+import mk.ukim.finki.wp2026.model.Manufacturer;
 import mk.ukim.finki.wp2026.model.exceptions.InvalidArgumentsException;
 import mk.ukim.finki.wp2026.service.ManufacturerService;
 import org.springframework.stereotype.Controller;
@@ -9,6 +10,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/manufacturers")
@@ -20,8 +23,16 @@ public class ManufacturerController {
     }
 
     @GetMapping
-    public String getManufacturerPage(Model model) {
-        model.addAttribute("manufacturers", this.manufacturerService.listManufacturers());
+    public String getManufacturerPage(@RequestParam(required = false) String search, Model model) {
+        List<Manufacturer> manufacturers;
+        if (search != null && !search.isBlank()) {
+            manufacturers = this.manufacturerService.searchManufacturers(search);
+        } else {
+            manufacturers = this.manufacturerService.listManufacturers();
+        }
+
+        model.addAttribute("manufacturers", manufacturers);
+        model.addAttribute("search", search);
         return "manufacturers";
     }
 
