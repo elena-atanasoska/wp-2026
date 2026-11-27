@@ -24,8 +24,8 @@ public class AuthServiceImpl implements AuthService {
             throw new InvalidArgumentsException();
         }
 
-        // Find the user by username and password, or throw an exception if not found
-        return this.userRepository.findByUsernameAndPassword(username, password).orElseThrow(InvalidUserCredentialsException::new);
+        // Find the user by username (case-insensitive) and password, or throw an exception if not found
+        return this.userRepository.findByUsernameIgnoreCaseAndPassword(username, password).orElseThrow(InvalidUserCredentialsException::new);
     }
 
     @Override
