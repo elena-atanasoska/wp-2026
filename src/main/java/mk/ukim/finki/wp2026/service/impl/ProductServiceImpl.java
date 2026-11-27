@@ -10,9 +10,13 @@ import mk.ukim.finki.wp2026.repository.ProductRepository;
 import mk.ukim.finki.wp2026.service.CategoryService;
 import mk.ukim.finki.wp2026.service.ManufacturerService;
 import mk.ukim.finki.wp2026.service.ProductService;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
+import static mk.ukim.finki.wp2026.service.FieldFilterSpecification.filterContainsText;
+import static mk.ukim.finki.wp2026.service.FieldFilterSpecification.filterEquals;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -107,5 +111,18 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public List<Product> searchProducts(String text) {
         return this.productRepository.findAllByNameContainingIgnoreCase(text);
+    }
+
+    @Override
+    public List<Product> find(String name, Long categoryId, Long manufacturerId, ProductLevel level) {
+        // Every empty filter is "unrestricted", so it adds nothing to the WHERE clause
+        Specification<Product> specification = Specification.allOf(
+                filterContainsText(Product.class, "name", name),
+                filterEquals(Product.class, "category.id", categoryId),
+                filterEquals(Product.class, "manufacturer.id", manufacturerId),
+                filterEquals(Product.class, "level", level)
+        );
+
+        return this.productRepository.findAll(specification);
     }
 }

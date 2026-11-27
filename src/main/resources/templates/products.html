@@ -1,15 +1,49 @@
 <main xmlns:th="http://www.thymeleaf.org" class="container my-4">
     <h1 class="mb-4">All products</h1>
 
-    <form class="row g-2 mb-4" th:action="@{/products}" method="get">
-        <div class="col-sm-8 col-md-6">
-            <input type="text" class="form-control" name="search" th:value="${search}"
+    <form class="row g-2 align-items-end mb-4" th:action="@{/products}" method="get">
+        <div class="col-md-4">
+            <label for="filter-name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="filter-name" name="name" th:value="${name}"
                    placeholder="Search products by name">
         </div>
-        <div class="col-auto">
-            <button type="submit" class="btn btn-secondary">
-                <i class="bi bi-search"></i> Search
+        <div class="col-md-2">
+            <label for="filter-category" class="form-label">Category</label>
+            <select class="form-select" id="filter-category" name="categoryId">
+                <option value="">All categories</option>
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}"
+                        th:text="${category.name}"
+                        th:selected="${category.id == categoryId}"></option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label for="filter-manufacturer" class="form-label">Manufacturer</label>
+            <select class="form-select" id="filter-manufacturer" name="manufacturerId">
+                <option value="">All manufacturers</option>
+                <option th:each="manufacturer : ${manufacturers}"
+                        th:value="${manufacturer.id}"
+                        th:text="${manufacturer.name}"
+                        th:selected="${manufacturer.id == manufacturerId}"></option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label for="filter-level" class="form-label">Level</label>
+            <select class="form-select" id="filter-level" name="level">
+                <option value="">All levels</option>
+                <option th:each="l : ${levels}"
+                        th:value="${l}"
+                        th:text="${l}"
+                        th:selected="${l == level}"></option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-secondary flex-fill">
+                <i class="bi bi-funnel"></i> Filter
             </button>
+            <a class="btn btn-outline-secondary" th:href="@{/products}" title="Clear filters">
+                <i class="bi bi-x-lg"></i>
+            </a>
         </div>
     </form>
 

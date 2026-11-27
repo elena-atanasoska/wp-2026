@@ -17,4 +17,6 @@ public interface ProductService {
     void delete(Long id);
 
     List<Product> searchProducts(String text);
+
+    List<Product> find(String name, Long categoryId, Long manufacturerId, ProductLevel level);
 }

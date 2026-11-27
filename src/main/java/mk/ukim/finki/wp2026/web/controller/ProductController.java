@@ -33,16 +33,27 @@ public class ProductController {
     }
 
     @GetMapping
-    public String getProductPage(@RequestParam(required = false) String search, Model model) {
-        List<Product> products;
-        if (search != null && !search.isBlank()) {
-            products = this.productService.searchProducts(search);
-        } else {
-            products = this.productService.listProducts();
-        }
+    public String getProductPage(@RequestParam(required = false) String name,
+                                 @RequestParam(required = false) Long categoryId,
+                                 @RequestParam(required = false) Long manufacturerId,
+                                 @RequestParam(required = false) ProductLevel level,
+                                 Model model) {
+        // No if/else: find() ignores the filters that are empty
+        List<Product> products = this.productService.find(name, categoryId, manufacturerId, level);
 
         model.addAttribute("products", products);
-        model.addAttribute("search", search);
+
+        // The chosen filters, so the form shows them again
+        model.addAttribute("name", name);
+        model.addAttribute("categoryId", categoryId);
+        model.addAttribute("manufacturerId", manufacturerId);
+        model.addAttribute("level", level);
+
+        // The options for the dropdowns
+        model.addAttribute("categories", this.categoryService.listCategories());
+        model.addAttribute("manufacturers", this.manufacturerService.listManufacturers());
+        model.addAttribute("levels", ProductLevel.values());
+
         model.addAttribute("bodyContent", "products");
         return "master-template";
     }
