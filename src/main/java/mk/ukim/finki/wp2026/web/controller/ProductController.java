@@ -119,4 +119,10 @@ public class ProductController {
         this.productService.delete(id);
         return "redirect:/products";
     }
+
+    @PostMapping("/toggle-status/{id}")
+    public String toggleProductStatus(@PathVariable Long id) {
+        this.productService.toggleProductStatus(id);
+        return "redirect:/products";
+    }
 }

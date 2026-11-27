@@ -59,19 +59,27 @@
                 <th scope="col">Level</th>
                 <th scope="col">Manufacturer</th>
                 <th scope="col">Category</th>
+                <th scope="col">Status</th>
                 <th scope="col" class="text-end">Actions</th>
             </tr>
             </thead>
             <tbody>
-            <tr th:each="product : ${page.content}" class="product">
+            <tr th:each="product : ${page.content}" class="product"
+                th:classappend="${product.active} ? '' : 'text-body-secondary'">
                 <td th:text="${product.name}"></td>
                 <td th:text="${#numbers.formatDecimal(product.price, 1, 2)}"></td>
                 <td th:text="${product.quantity}"></td>
                 <td th:text="${product.level}"></td>
                 <td th:text="${product.manufacturer?.name ?: 'No manufacturer'}"></td>
                 <td th:text="${product.category?.name ?: 'No category'}"></td>
+                <td>
+                    <span class="badge" th:classappend="${product.active} ? 'text-bg-success' : 'text-bg-secondary'"
+                          th:text="${product.active} ? 'ACTIVE' : 'INACTIVE'"></span>
+                </td>
                 <td class="text-end">
-                    <form class="d-inline" th:action="@{/shopping-cart/add-product/{id}(id=${product.id})}" method="post">
+                    <!-- Only an active product can be added to the cart -->
+                    <form class="d-inline" th:if="${product.active}"
+                          th:action="@{/shopping-cart/add-product/{id}(id=${product.id})}" method="post">
                         <button type="submit" class="btn btn-sm btn-primary add-to-cart">
                             <i class="bi bi-cart-plus"></i> Add to cart
                         </button>
@@ -80,6 +88,13 @@
                        th:href="@{/products/edit-form/{id}(id=${product.id})}">
                         <i class="bi bi-pencil"></i> Edit
                     </a>
+                    <form class="d-inline" th:action="@{/products/toggle-status/{id}(id=${product.id})}" method="post">
+                        <button type="submit" class="btn btn-sm toggle-status"
+                                th:classappend="${product.active} ? 'btn-secondary' : 'btn-success'">
+                            <i class="bi" th:classappend="${product.active} ? 'bi-slash-circle' : 'bi-check-circle'"></i>
+                            <span th:text="${product.active} ? 'Deactivate' : 'Activate'"></span>
+                        </button>
+                    </form>
                     <form class="d-inline" th:action="@{/products/delete/{id}(id=${product.id})}" method="post">
                         <button type="submit" class="btn btn-sm btn-danger delete-product">
                             <i class="bi bi-trash"></i> Delete

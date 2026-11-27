@@ -10,6 +10,7 @@ import jakarta.persistence.ManyToOne;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import mk.ukim.finki.wp2026.model.enums.ProductLevel;
+import org.hibernate.annotations.ColumnDefault;
 
 @Data
 @NoArgsConstructor
@@ -33,6 +34,11 @@ public class Product {
 
     @ManyToOne
     private Manufacturer manufacturer;
+
+    // Soft delete: an inactive product stays in the database, but can't be added to a cart.
+    // @ColumnDefault lets "update" add the column to a table that already has rows (prod).
+    @ColumnDefault("true")
+    private boolean active = true;
 
     public Product(String name, Double price, Integer quantity, ProductLevel level, Category category, Manufacturer manufacturer) {
         this.name = name;

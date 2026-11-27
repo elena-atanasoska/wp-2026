@@ -17,6 +17,8 @@ public interface ProductService {
 
     void delete(Long id);
 
+    void toggleProductStatus(Long id);
+
     List<Product> searchProducts(String text);
 
     Page<Product> find(String name, Long categoryId, Long manufacturerId, ProductLevel level, Integer pageNum, Integer pageSize);

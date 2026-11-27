@@ -112,6 +112,13 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    public void toggleProductStatus(Long id) {
+        Product product = findById(id);
+        product.setActive(!product.isActive());
+        this.productRepository.save(product);
+    }
+
+    @Override
     public List<Product> searchProducts(String text) {
         return this.productRepository.findAllByNameContainingIgnoreCase(text);
     }
