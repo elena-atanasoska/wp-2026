@@ -1,0 +1,61 @@
+<!-- Reusable pagination: th:replace="~{fragments/paging :: pageSection(${page})}" -->
+<!-- page.number is 0-based (Spring Data), the user sees pages from 1 -->
+<div th:fragment="pageSection(page)" xmlns:th="http://www.thymeleaf.org"
+     class="d-flex flex-wrap justify-content-between align-items-center gap-3 my-3">
+
+    <nav aria-label="Page navigation" th:if="${page.totalPages > 0}">
+        <ul class="pagination mb-0">
+            <li class="page-item" th:classappend="${page.first} ? 'disabled'">
+                <a class="page-link" href="#" data-page-num="1">First</a>
+            </li>
+            <li class="page-item" th:classappend="${page.hasPrevious()} ? '' : 'disabled'">
+                <a class="page-link" href="#" th:attr="data-page-num=${page.number}">Previous</a>
+            </li>
+
+            <!-- up to 5 pages before and after the current one -->
+            <li class="page-item"
+                th:each="num : ${#numbers.sequence(T(java.lang.Math).max(1, page.number - 4),
+                                                   T(java.lang.Math).min(page.totalPages, page.number + 6))}"
+                th:classappend="${num == page.number + 1} ? 'active'">
+                <a class="page-link" href="#" th:attr="data-page-num=${num}" th:text="${num}"></a>
+            </li>
+
+            <li class="page-item" th:classappend="${page.hasNext()} ? '' : 'disabled'">
+                <a class="page-link" href="#" th:attr="data-page-num=${page.number + 2}">Next</a>
+            </li>
+            <li class="page-item" th:classappend="${page.last} ? 'disabled'">
+                <a class="page-link" href="#" th:attr="data-page-num=${page.totalPages}">Last</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="d-flex align-items-center gap-2">
+        <label for="page-size" class="text-nowrap">Results per page:</label>
+        <select id="page-size" class="form-select form-select-sm w-auto">
+            <option th:each="size : ${ {5, 10, 20, 50} }"
+                    th:value="${size}" th:text="${size}" th:selected="${size == page.size}"></option>
+        </select>
+        <span class="text-nowrap">Total: <b th:text="${page.totalElements}"></b></span>
+    </div>
+
+    <!-- Change one query parameter and keep the others (the filters), e.g. ?name=sn&pageNum=2 -->
+    <script>
+        function updateQueryParameter(key, value) {
+            const url = new URL(window.location.href);
+            url.searchParams.set(key, value);
+            window.location.href = url.toString();
+        }
+
+        document.querySelectorAll('[data-page-num]').forEach(link => link.addEventListener('click', event => {
+            event.preventDefault();
+            updateQueryParameter('pageNum', link.dataset.pageNum);
+        }));
+
+        document.getElementById('page-size').addEventListener('change', event => {
+            const url = new URL(window.location.href);
+            url.searchParams.set('pageSize', event.target.value);
+            url.searchParams.set('pageNum', 1);  // the current page may not exist with the new size
+            window.location.href = url.toString();
+        });
+    </script>
+</div>

@@ -10,6 +10,9 @@ import mk.ukim.finki.wp2026.repository.ProductRepository;
 import mk.ukim.finki.wp2026.service.CategoryService;
 import mk.ukim.finki.wp2026.service.ManufacturerService;
 import mk.ukim.finki.wp2026.service.ProductService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
@@ -114,7 +117,8 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<Product> find(String name, Long categoryId, Long manufacturerId, ProductLevel level) {
+    public Page<Product> find(String name, Long categoryId, Long manufacturerId, ProductLevel level,
+                              Integer pageNum, Integer pageSize) {
         // Every empty filter is "unrestricted", so it adds nothing to the WHERE clause
         Specification<Product> specification = Specification.allOf(
                 filterContainsText(Product.class, "name", name),
@@ -123,6 +127,10 @@ public class ProductServiceImpl implements ProductService {
                 filterEquals(Product.class, "level", level)
         );
 
-        return this.productRepository.findAll(specification);
+        // pageNum is 0-based here, the controller already subtracted 1
+        return this.productRepository.findAll(
+                specification,
+                PageRequest.of(pageNum, pageSize, Sort.by(Sort.Direction.ASC, "name"))
+        );
     }
 }

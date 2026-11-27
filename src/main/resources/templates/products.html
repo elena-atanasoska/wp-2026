@@ -47,9 +47,9 @@
         </div>
     </form>
 
-    <div class="alert alert-info" th:if="${products.isEmpty()}">No products found.</div>
+    <div class="alert alert-info" th:if="${page.isEmpty()}">No products found.</div>
 
-    <div class="table-responsive" th:unless="${products.isEmpty()}">
+    <div class="table-responsive" th:unless="${page.isEmpty()}">
         <table class="table table-striped align-middle">
             <thead>
             <tr>
@@ -63,7 +63,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="product : ${products}" class="product">
+            <tr th:each="product : ${page.content}" class="product">
                 <td th:text="${product.name}"></td>
                 <td th:text="${#numbers.formatDecimal(product.price, 1, 2)}"></td>
                 <td th:text="${product.quantity}"></td>
@@ -90,6 +90,8 @@
             </tbody>
         </table>
     </div>
+
+    <div th:replace="~{fragments/paging :: pageSection(${page})}"></div>
 
     <a class="btn btn-primary add-product-btn" th:href="@{/products/add-form}">
         <i class="bi bi-plus-lg"></i> Add new product

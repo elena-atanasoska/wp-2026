@@ -7,6 +7,7 @@ import mk.ukim.finki.wp2026.model.exceptions.InvalidArgumentsException;
 import mk.ukim.finki.wp2026.service.CategoryService;
 import mk.ukim.finki.wp2026.service.ManufacturerService;
 import mk.ukim.finki.wp2026.service.ProductService;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,8 +15,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
-import java.util.List;
 
 @Controller
 @RequestMapping("/products")
@@ -37,11 +36,14 @@ public class ProductController {
                                  @RequestParam(required = false) Long categoryId,
                                  @RequestParam(required = false) Long manufacturerId,
                                  @RequestParam(required = false) ProductLevel level,
+                                 @RequestParam(defaultValue = "1") Integer pageNum,
+                                 @RequestParam(defaultValue = "10") Integer pageSize,
                                  Model model) {
-        // No if/else: find() ignores the filters that are empty
-        List<Product> products = this.productService.find(name, categoryId, manufacturerId, level);
+        // No if/else: find() ignores the filters that are empty.
+        // The user counts pages from 1, Spring Data from 0.
+        Page<Product> page = this.productService.find(name, categoryId, manufacturerId, level, pageNum - 1, pageSize);
 
-        model.addAttribute("products", products);
+        model.addAttribute("page", page);
 
         // The chosen filters, so the form shows them again
         model.addAttribute("name", name);

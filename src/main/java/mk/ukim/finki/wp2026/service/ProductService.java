@@ -2,6 +2,7 @@ package mk.ukim.finki.wp2026.service;
 
 import mk.ukim.finki.wp2026.model.Product;
 import mk.ukim.finki.wp2026.model.enums.ProductLevel;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -18,5 +19,5 @@ public interface ProductService {
 
     List<Product> searchProducts(String text);
 
-    List<Product> find(String name, Long categoryId, Long manufacturerId, ProductLevel level);
+    Page<Product> find(String name, Long categoryId, Long manufacturerId, ProductLevel level, Integer pageNum, Integer pageSize);
 }
