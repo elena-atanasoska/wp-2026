@@ -43,7 +43,8 @@ public class ProductController {
 
         model.addAttribute("products", products);
         model.addAttribute("search", search);
-        return "products";
+        model.addAttribute("bodyContent", "products");
+        return "master-template";
     }
 
     @GetMapping("/add-form")
@@ -51,7 +52,8 @@ public class ProductController {
         model.addAttribute("levels", ProductLevel.values());
         model.addAttribute("categories", this.categoryService.listCategories());
         model.addAttribute("manufacturers", this.manufacturerService.listManufacturers());
-        return "product-form";
+        model.addAttribute("bodyContent", "product-form");
+        return "master-template";
     }
 
     @GetMapping("/edit-form/{id}")
@@ -60,7 +62,8 @@ public class ProductController {
         model.addAttribute("levels", ProductLevel.values());
         model.addAttribute("categories", this.categoryService.listCategories());
         model.addAttribute("manufacturers", this.manufacturerService.listManufacturers());
-        return "product-form";
+        model.addAttribute("bodyContent", "product-form");
+        return "master-template";
     }
 
     @PostMapping
@@ -73,7 +76,8 @@ public class ProductController {
             model.addAttribute("levels", ProductLevel.values());
             model.addAttribute("categories", this.categoryService.listCategories());
             model.addAttribute("manufacturers", this.manufacturerService.listManufacturers());
-            return "product-form";
+            model.addAttribute("bodyContent", "product-form");
+            return "master-template";
         }
 
         return "redirect:/products";
@@ -90,7 +94,8 @@ public class ProductController {
             model.addAttribute("levels", ProductLevel.values());
             model.addAttribute("categories", this.categoryService.listCategories());
             model.addAttribute("manufacturers", this.manufacturerService.listManufacturers());
-            return "product-form";
+            model.addAttribute("bodyContent", "product-form");
+            return "master-template";
         }
 
         return "redirect:/products";
