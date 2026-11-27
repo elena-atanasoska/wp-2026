@@ -33,18 +33,21 @@ public class CategoryController {
 
         model.addAttribute("categories", categories);
         model.addAttribute("search", search);
-        return "categories";
+        model.addAttribute("bodyContent", "categories");
+        return "master-template";
     }
 
     @GetMapping("/add-form")
-    public String getAddCategoryPage() {
-        return "category-form";
+    public String getAddCategoryPage(Model model) {
+        model.addAttribute("bodyContent", "category-form");
+        return "master-template";
     }
 
     @GetMapping("/edit-form/{id}")
     public String getEditCategoryPage(@PathVariable Long id, Model model) {
         model.addAttribute("category", this.categoryService.findById(id));
-        return "category-form";
+        model.addAttribute("bodyContent", "category-form");
+        return "master-template";
     }
 
     @PostMapping
@@ -55,7 +58,8 @@ public class CategoryController {
             this.categoryService.create(name, description);
         } catch (InvalidArgumentsException e) {
             model.addAttribute("error", e.getMessage());
-            return "category-form";
+            model.addAttribute("bodyContent", "category-form");
+            return "master-template";
         }
 
         return "redirect:/categories";
@@ -71,7 +75,8 @@ public class CategoryController {
         } catch (InvalidArgumentsException e) {
             model.addAttribute("error", e.getMessage());
             model.addAttribute("category", this.categoryService.findById(id));
-            return "category-form";
+            model.addAttribute("bodyContent", "category-form");
+            return "master-template";
         }
 
         return "redirect:/categories";

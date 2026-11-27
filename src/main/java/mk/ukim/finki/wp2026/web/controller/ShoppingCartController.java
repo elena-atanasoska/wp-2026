@@ -29,7 +29,8 @@ public class ShoppingCartController {
 
         model.addAttribute("products", this.shoppingCartService.listAllProductsInShoppingCart(shoppingCart.getId()));
         model.addAttribute("total", this.shoppingCartService.getTotalPrice(shoppingCart.getId()));
-        return "shopping-cart";
+        model.addAttribute("bodyContent", "shopping-cart");
+        return "master-template";
     }
 
     @PostMapping("/add-product/{id}")

@@ -33,18 +33,21 @@ public class ManufacturerController {
 
         model.addAttribute("manufacturers", manufacturers);
         model.addAttribute("search", search);
-        return "manufacturers";
+        model.addAttribute("bodyContent", "manufacturers");
+        return "master-template";
     }
 
     @GetMapping("/add-form")
-    public String getAddManufacturerPage() {
-        return "manufacturer-form";
+    public String getAddManufacturerPage(Model model) {
+        model.addAttribute("bodyContent", "manufacturer-form");
+        return "master-template";
     }
 
     @GetMapping("/edit-form/{id}")
     public String getEditManufacturerPage(@PathVariable Long id, Model model) {
         model.addAttribute("manufacturer", this.manufacturerService.findById(id));
-        return "manufacturer-form";
+        model.addAttribute("bodyContent", "manufacturer-form");
+        return "master-template";
     }
 
     @PostMapping
@@ -55,7 +58,8 @@ public class ManufacturerController {
             this.manufacturerService.create(name, address);
         } catch (InvalidArgumentsException e) {
             model.addAttribute("error", e.getMessage());
-            return "manufacturer-form";
+            model.addAttribute("bodyContent", "manufacturer-form");
+            return "master-template";
         }
 
         return "redirect:/manufacturers";
@@ -71,7 +75,8 @@ public class ManufacturerController {
         } catch (InvalidArgumentsException e) {
             model.addAttribute("error", e.getMessage());
             model.addAttribute("manufacturer", this.manufacturerService.findById(id));
-            return "manufacturer-form";
+            model.addAttribute("bodyContent", "manufacturer-form");
+            return "master-template";
         }
 
         return "redirect:/manufacturers";

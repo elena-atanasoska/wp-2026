@@ -22,8 +22,9 @@ public class LoginController {
     }
 
     @GetMapping
-    public String getLoginPage() {
-        return "login";
+    public String getLoginPage(Model model) {
+        model.addAttribute("bodyContent", "login");
+        return "master-template";
     }
 
     @PostMapping
@@ -37,7 +38,8 @@ public class LoginController {
             user = this.authService.login(username, password);
         } catch (InvalidArgumentsException | InvalidUserCredentialsException e) {
             model.addAttribute("error", e.getMessage());
-            return "login";
+            model.addAttribute("bodyContent", "login");
+            return "master-template";
         }
 
         request.getSession().setAttribute("user", user);

@@ -20,8 +20,9 @@ public class RegisterController {
     }
 
     @GetMapping
-    public String getRegisterPage() {
-        return "register";
+    public String getRegisterPage(Model model) {
+        model.addAttribute("bodyContent", "register");
+        return "master-template";
     }
 
     @PostMapping
@@ -35,7 +36,8 @@ public class RegisterController {
             this.authService.register(username, password, repeatPassword, name, surname);
         } catch (InvalidArgumentsException | PasswordsDoNotMatchException e) {
             model.addAttribute("error", e.getMessage());
-            return "register";
+            model.addAttribute("bodyContent", "register");
+            return "master-template";
         }
 
         return "redirect:/login?registered";
