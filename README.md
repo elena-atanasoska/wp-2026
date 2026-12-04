@@ -15,3 +15,4 @@
 5. [Exercise 5 – Service Layer & Dependency Injection](./exercises/Exercise5.md)
 6. [Exercise 6 – Database, Spring Data JPA & Profiles](./exercises/Exercise6.md)
 7. [Exercise 7 – Queries, Specifications, Pagination & Thymeleaf Layouts](./exercises/Exercise7.md)
+8. [Exercise 8 – Spring Security: Login, Roles & Access Control](./exercises/Exercise8.md)
