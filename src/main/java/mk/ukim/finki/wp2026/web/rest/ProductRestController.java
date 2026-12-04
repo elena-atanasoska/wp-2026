@@ -3,6 +3,7 @@ package mk.ukim.finki.wp2026.web.rest;
 import mk.ukim.finki.wp2026.model.Product;
 import mk.ukim.finki.wp2026.model.dto.ProductForm;
 import mk.ukim.finki.wp2026.service.ProductService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,18 +35,21 @@ public class ProductRestController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public Product create(@RequestBody ProductForm body) {
         return this.productService.create(body.name(), body.price(), body.quantity(), body.level(),
                 body.categoryId(), body.manufacturerId());
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public Product update(@PathVariable Long id, @RequestBody ProductForm body) {
         return this.productService.update(id, body.name(), body.price(), body.quantity(), body.level(),
                 body.categoryId(), body.manufacturerId());
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         this.productService.delete(id);
     }

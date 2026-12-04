@@ -3,6 +3,7 @@ package mk.ukim.finki.wp2026.web.controller;
 import mk.ukim.finki.wp2026.model.Manufacturer;
 import mk.ukim.finki.wp2026.model.exceptions.InvalidArgumentsException;
 import mk.ukim.finki.wp2026.service.ManufacturerService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,12 +39,14 @@ public class ManufacturerController {
     }
 
     @GetMapping("/add-form")
+    @PreAuthorize("hasRole('ADMIN')")
     public String getAddManufacturerPage(Model model) {
         model.addAttribute("bodyContent", "manufacturer-form");
         return "master-template";
     }
 
     @GetMapping("/edit-form/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String getEditManufacturerPage(@PathVariable Long id, Model model) {
         model.addAttribute("manufacturer", this.manufacturerService.findById(id));
         model.addAttribute("bodyContent", "manufacturer-form");
@@ -51,6 +54,7 @@ public class ManufacturerController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public String createManufacturer(@RequestParam String name,
                                      @RequestParam String address,
                                      Model model) {
@@ -66,6 +70,7 @@ public class ManufacturerController {
     }
 
     @PostMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String updateManufacturer(@PathVariable Long id,
                                      @RequestParam String name,
                                      @RequestParam String address,
@@ -83,6 +88,7 @@ public class ManufacturerController {
     }
 
     @PostMapping("/delete/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String deleteManufacturer(@PathVariable Long id) {
         this.manufacturerService.delete(id);
         return "redirect:/manufacturers";

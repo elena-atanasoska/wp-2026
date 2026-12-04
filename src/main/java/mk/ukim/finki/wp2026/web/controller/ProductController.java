@@ -8,6 +8,7 @@ import mk.ukim.finki.wp2026.service.CategoryService;
 import mk.ukim.finki.wp2026.service.ManufacturerService;
 import mk.ukim.finki.wp2026.service.ProductService;
 import org.springframework.data.domain.Page;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -61,6 +62,7 @@ public class ProductController {
     }
 
     @GetMapping("/add-form")
+    @PreAuthorize("hasRole('ADMIN')")
     public String getAddProductPage(Model model) {
         model.addAttribute("levels", ProductLevel.values());
         model.addAttribute("categories", this.categoryService.listCategories());
@@ -70,6 +72,7 @@ public class ProductController {
     }
 
     @GetMapping("/edit-form/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String getEditProductPage(@PathVariable Long id, Model model) {
         model.addAttribute("product", this.productService.findById(id));
         model.addAttribute("levels", ProductLevel.values());
@@ -80,6 +83,7 @@ public class ProductController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public String createProduct(ProductForm form, Model model) {
         try {
             this.productService.create(form.name(), form.price(), form.quantity(), form.level(),
@@ -97,6 +101,7 @@ public class ProductController {
     }
 
     @PostMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String updateProduct(@PathVariable Long id, ProductForm form, Model model) {
         try {
             this.productService.update(id, form.name(), form.price(), form.quantity(), form.level(),
@@ -115,12 +120,14 @@ public class ProductController {
     }
 
     @PostMapping("/delete/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String deleteProduct(@PathVariable Long id) {
         this.productService.delete(id);
         return "redirect:/products";
     }
 
     @PostMapping("/toggle-status/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String toggleProductStatus(@PathVariable Long id) {
         this.productService.toggleProductStatus(id);
         return "redirect:/products";

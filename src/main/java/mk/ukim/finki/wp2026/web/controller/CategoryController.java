@@ -3,6 +3,7 @@ package mk.ukim.finki.wp2026.web.controller;
 import mk.ukim.finki.wp2026.model.Category;
 import mk.ukim.finki.wp2026.model.exceptions.InvalidArgumentsException;
 import mk.ukim.finki.wp2026.service.CategoryService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,12 +39,14 @@ public class CategoryController {
     }
 
     @GetMapping("/add-form")
+    @PreAuthorize("hasRole('ADMIN')")
     public String getAddCategoryPage(Model model) {
         model.addAttribute("bodyContent", "category-form");
         return "master-template";
     }
 
     @GetMapping("/edit-form/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String getEditCategoryPage(@PathVariable Long id, Model model) {
         model.addAttribute("category", this.categoryService.findById(id));
         model.addAttribute("bodyContent", "category-form");
@@ -51,6 +54,7 @@ public class CategoryController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public String createCategory(@RequestParam String name,
                                  @RequestParam String description,
                                  Model model) {
@@ -66,6 +70,7 @@ public class CategoryController {
     }
 
     @PostMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String updateCategory(@PathVariable Long id,
                                  @RequestParam String name,
                                  @RequestParam String description,
@@ -83,6 +88,7 @@ public class CategoryController {
     }
 
     @PostMapping("/delete/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public String deleteCategory(@PathVariable Long id) {
         this.categoryService.delete(id);
         return "redirect:/categories";
