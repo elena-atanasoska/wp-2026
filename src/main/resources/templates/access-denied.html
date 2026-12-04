@@ -1,0 +1,19 @@
+<main xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 text-center">
+            <i class="bi bi-shield-lock display-1 text-danger"></i>
+            <h1 class="h3 mt-3">Access denied</h1>
+            <p class="text-body-secondary">Status code: 403</p>
+
+            <p class="lead">
+                Sorry, <span sec:authentication="name"></span>, you don't have permission to open this page.
+            </p>
+
+            <a class="btn btn-danger" href="javascript:history.back()">
+                <i class="bi bi-arrow-left"></i> Go back
+            </a>
+            <a class="btn btn-outline-secondary" th:href="@{/products}">Products</a>
+        </div>
+    </div>
+</main>

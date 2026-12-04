@@ -56,6 +56,10 @@ public class WebSecurityConfig {
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
                         .logoutSuccessUrl("/login?logout")
+                )
+                // A logged-in user without the right role (403) sees our page instead of the default error page
+                .exceptionHandling(exceptions -> exceptions
+                        .accessDeniedPage("/access-denied")
                 );
 
         return http.build();
