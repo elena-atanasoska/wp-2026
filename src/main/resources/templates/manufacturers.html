@@ -1,4 +1,5 @@
-<main xmlns:th="http://www.thymeleaf.org" class="container my-4">
+<main xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      class="container my-4">
     <h1 class="mb-4">All manufacturers</h1>
 
     <form class="row g-2 mb-4" th:action="@{/manufacturers}" method="get">
@@ -21,14 +22,15 @@
             <tr>
                 <th scope="col">Name</th>
                 <th scope="col">Address</th>
-                <th scope="col" class="text-end">Actions</th>
+                <th scope="col" class="text-end" sec:authorize="hasRole('ADMIN')">Actions</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="manufacturer : ${manufacturers}" class="manufacturer">
                 <td th:text="${manufacturer.name}"></td>
                 <td th:text="${manufacturer.address}"></td>
-                <td class="text-end">
+                <!-- Edit and delete: only for admins -->
+                <td class="text-end" sec:authorize="hasRole('ADMIN')">
                     <a class="btn btn-sm btn-info edit-manufacturer"
                        th:href="@{/manufacturers/edit-form/{id}(id=${manufacturer.id})}">
                         <i class="bi bi-pencil"></i> Edit
@@ -44,7 +46,7 @@
         </table>
     </div>
 
-    <a class="btn btn-primary add-manufacturer-btn" th:href="@{/manufacturers/add-form}">
+    <a class="btn btn-primary add-manufacturer-btn" th:href="@{/manufacturers/add-form}" sec:authorize="hasRole('ADMIN')">
         <i class="bi bi-plus-lg"></i> Add new manufacturer
     </a>
 </main>

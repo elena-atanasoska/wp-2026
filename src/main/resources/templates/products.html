@@ -1,4 +1,5 @@
-<main xmlns:th="http://www.thymeleaf.org" class="container my-4">
+<main xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      class="container my-4">
     <h1 class="mb-4">All products</h1>
 
     <form class="row g-2 align-items-end mb-4" th:action="@{/products}" method="get">
@@ -84,22 +85,25 @@
                             <i class="bi bi-cart-plus"></i> Add to cart
                         </button>
                     </form>
-                    <a class="btn btn-sm btn-info edit-product"
-                       th:href="@{/products/edit-form/{id}(id=${product.id})}">
-                        <i class="bi bi-pencil"></i> Edit
-                    </a>
-                    <form class="d-inline" th:action="@{/products/toggle-status/{id}(id=${product.id})}" method="post">
-                        <button type="submit" class="btn btn-sm toggle-status"
-                                th:classappend="${product.active} ? 'btn-secondary' : 'btn-success'">
-                            <i class="bi" th:classappend="${product.active} ? 'bi-slash-circle' : 'bi-check-circle'"></i>
-                            <span th:text="${product.active} ? 'Deactivate' : 'Activate'"></span>
-                        </button>
-                    </form>
-                    <form class="d-inline" th:action="@{/products/delete/{id}(id=${product.id})}" method="post">
-                        <button type="submit" class="btn btn-sm btn-danger delete-product">
-                            <i class="bi bi-trash"></i> Delete
-                        </button>
-                    </form>
+                    <!-- Edit, activate/deactivate and delete: only for admins -->
+                    <th:block sec:authorize="hasRole('ADMIN')">
+                        <a class="btn btn-sm btn-info edit-product"
+                           th:href="@{/products/edit-form/{id}(id=${product.id})}">
+                            <i class="bi bi-pencil"></i> Edit
+                        </a>
+                        <form class="d-inline" th:action="@{/products/toggle-status/{id}(id=${product.id})}" method="post">
+                            <button type="submit" class="btn btn-sm toggle-status"
+                                    th:classappend="${product.active} ? 'btn-secondary' : 'btn-success'">
+                                <i class="bi" th:classappend="${product.active} ? 'bi-slash-circle' : 'bi-check-circle'"></i>
+                                <span th:text="${product.active} ? 'Deactivate' : 'Activate'"></span>
+                            </button>
+                        </form>
+                        <form class="d-inline" th:action="@{/products/delete/{id}(id=${product.id})}" method="post">
+                            <button type="submit" class="btn btn-sm btn-danger delete-product">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </form>
+                    </th:block>
                 </td>
             </tr>
             </tbody>
@@ -108,7 +112,7 @@
 
     <div th:replace="~{fragments/paging :: pageSection(${page})}"></div>
 
-    <a class="btn btn-primary add-product-btn" th:href="@{/products/add-form}">
+    <a class="btn btn-primary add-product-btn" th:href="@{/products/add-form}" sec:authorize="hasRole('ADMIN')">
         <i class="bi bi-plus-lg"></i> Add new product
     </a>
 </main>

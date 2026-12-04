@@ -1,13 +1,14 @@
-<main xmlns:th="http://www.thymeleaf.org" class="container my-5">
+<main xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      class="container my-5">
     <div class="p-5 bg-body-tertiary rounded-3 text-center">
         <h1 class="display-5 fw-bold">WEB PROGRAMMING SHOP</h1>
 
-        <th:block th:if="${session.user}">
-            <p class="lead" th:text="'Welcome, ' + ${session.user.name} + '!'"></p>
+        <th:block sec:authorize="isAuthenticated()">
+            <p class="lead">Welcome, <span sec:authentication="name"></span>!</p>
             <a class="btn btn-primary btn-lg" th:href="@{/products}">Browse products</a>
         </th:block>
 
-        <th:block th:unless="${session.user}">
+        <th:block sec:authorize="isAnonymous()">
             <p class="lead">Sign in or create an account to browse our products.</p>
             <a class="btn btn-primary btn-lg" th:href="@{/login}">Login</a>
             <a class="btn btn-outline-secondary btn-lg ms-2" th:href="@{/register}">Register</a>
