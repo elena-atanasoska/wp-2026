@@ -2,7 +2,6 @@ package mk.ukim.finki.wp2026.web.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.wp2026.model.ShoppingCart;
-import mk.ukim.finki.wp2026.model.User;
 import mk.ukim.finki.wp2026.model.exceptions.ProductAlreadyInShoppingCartException;
 import mk.ukim.finki.wp2026.service.ShoppingCartService;
 import org.springframework.stereotype.Controller;
@@ -24,8 +23,9 @@ public class ShoppingCartController {
 
     @GetMapping
     public String getShoppingCartPage(HttpServletRequest request, Model model) {
-        User user = (User) request.getSession().getAttribute("user");
-        ShoppingCart shoppingCart = this.shoppingCartService.getActiveShoppingCart(user.getUsername());
+        // The logged-in user comes from Spring Security, not from our own "user" session attribute
+        String username = request.getRemoteUser();
+        ShoppingCart shoppingCart = this.shoppingCartService.getActiveShoppingCart(username);
 
         model.addAttribute("products", this.shoppingCartService.listAllProductsInShoppingCart(shoppingCart.getId()));
         model.addAttribute("total", this.shoppingCartService.getTotalPrice(shoppingCart.getId()));
@@ -37,10 +37,10 @@ public class ShoppingCartController {
     public String addProductToShoppingCart(@PathVariable Long id,
                                            HttpServletRequest request,
                                            RedirectAttributes redirectAttributes) {
-        User user = (User) request.getSession().getAttribute("user");
+        String username = request.getRemoteUser();
 
         try {
-            this.shoppingCartService.addProductToShoppingCart(user.getUsername(), id);
+            this.shoppingCartService.addProductToShoppingCart(username, id);
         } catch (ProductAlreadyInShoppingCartException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }

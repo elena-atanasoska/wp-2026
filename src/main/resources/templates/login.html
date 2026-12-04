@@ -4,7 +4,8 @@
             <h1 class="h3 mb-4 text-center">Sign in</h1>
 
             <div class="alert alert-success" th:if="${param.registered}">Registration successful. Please sign in.</div>
-            <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+            <div class="alert alert-danger" th:if="${param.error}">Invalid username or password.</div>
+            <div class="alert alert-info" th:if="${param.logout}">You have been logged out.</div>
 
             <form th:action="@{/login}" method="post">
                 <div class="mb-3">

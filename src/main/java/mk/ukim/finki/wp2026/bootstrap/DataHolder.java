@@ -50,6 +50,7 @@ public class DataHolder {
             this.userRepository.save(new User("elena.atanasoska", "ea", "Elena", "Atanasoska"));
             this.userRepository.save(new User("darko.sasanski", "ds", "Darko", "Sasanski"));
             this.userRepository.save(new User("bojana.marojevikj", "bm", "Bojana", "Marojevikj"));
+            this.userRepository.save(new User("admin", "admin", "Admin", "Admin"));
         }
     }
 }

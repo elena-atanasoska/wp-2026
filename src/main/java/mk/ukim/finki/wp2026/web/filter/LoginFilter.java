@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import mk.ukim.finki.wp2026.model.User;
+import org.springframework.context.annotation.Profile;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -18,7 +19,8 @@ import java.util.List;
         dispatcherTypes = {DispatcherType.REQUEST, DispatcherType.FORWARD},
         initParams = @WebInitParam(name = "ignore-paths", value = "/, /home, /login, /register, /servlet/login, /api, /h2")
 )
-
+// Replaced by Spring Security in Exercise 8. Only active with the "servlet" profile.
+@Profile("servlet")
 public class LoginFilter implements Filter {
     private List<String> ignorePaths;
 
