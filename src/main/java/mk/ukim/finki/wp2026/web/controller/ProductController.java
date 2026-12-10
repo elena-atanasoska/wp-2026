@@ -62,8 +62,9 @@ public class ProductController {
         return "master-template";
     }
 
+    // ADMIN and SELLER can add products. The product's owner is the user who adds it.
     @GetMapping("/add-form")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SELLER')")
     public String getAddProductPage(Model model) {
         model.addAttribute("levels", ProductLevel.values());
         model.addAttribute("categories", this.categoryService.listCategories());
@@ -72,8 +73,10 @@ public class ProductController {
         return "master-template";
     }
 
+    // ADMIN can change every product, a SELLER only their own.
+    // @productSecurity is our ProductSecurity bean; #id is the method parameter id; authentication.name is the logged-in user.
     @GetMapping("/edit-form/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('SELLER') and @productSecurity.isOwner(#id, authentication.name))")
     public String getEditProductPage(@PathVariable Long id, Model model) {
         model.addAttribute("product", this.productService.findById(id));
         model.addAttribute("levels", ProductLevel.values());
@@ -84,7 +87,7 @@ public class ProductController {
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SELLER')")
     public String createProduct(ProductForm form, HttpServletRequest request, Model model) {
         try {
             this.productService.create(form.name(), form.price(), form.quantity(), form.level(),
@@ -102,7 +105,7 @@ public class ProductController {
     }
 
     @PostMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('SELLER') and @productSecurity.isOwner(#id, authentication.name))")
     public String updateProduct(@PathVariable Long id, ProductForm form, Model model) {
         try {
             this.productService.update(id, form.name(), form.price(), form.quantity(), form.level(),
@@ -121,14 +124,14 @@ public class ProductController {
     }
 
     @PostMapping("/delete/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('SELLER') and @productSecurity.isOwner(#id, authentication.name))")
     public String deleteProduct(@PathVariable Long id) {
         this.productService.delete(id);
         return "redirect:/products";
     }
 
     @PostMapping("/toggle-status/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('SELLER') and @productSecurity.isOwner(#id, authentication.name))")
     public String toggleProductStatus(@PathVariable Long id) {
         this.productService.toggleProductStatus(id);
         return "redirect:/products";

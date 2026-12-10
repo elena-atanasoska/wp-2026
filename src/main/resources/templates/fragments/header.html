@@ -28,6 +28,7 @@
                 <!-- The user comes from Spring Security now, not from session.user -->
                 <div class="d-flex align-items-center" sec:authorize="isAuthenticated()">
                     <span class="badge text-bg-warning me-2" sec:authorize="hasRole('ADMIN')">ADMIN</span>
+                    <span class="badge text-bg-info me-2" sec:authorize="hasRole('SELLER')">SELLER</span>
                     <span class="navbar-text me-3" sec:authentication="name"></span>
                     <a class="btn btn-outline-light btn-sm me-2" th:href="@{/shopping-cart}">
                         <i class="bi bi-cart"></i> Shopping cart

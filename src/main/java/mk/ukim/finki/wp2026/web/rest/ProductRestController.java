@@ -36,21 +36,21 @@ public class ProductRestController {
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SELLER')")
     public Product create(@RequestBody ProductForm body, HttpServletRequest request) {
         return this.productService.create(body.name(), body.price(), body.quantity(), body.level(),
                 body.categoryId(), body.manufacturerId(), request.getRemoteUser());
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('SELLER') and @productSecurity.isOwner(#id, authentication.name))")
     public Product update(@PathVariable Long id, @RequestBody ProductForm body) {
         return this.productService.update(id, body.name(), body.price(), body.quantity(), body.level(),
                 body.categoryId(), body.manufacturerId());
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('SELLER') and @productSecurity.isOwner(#id, authentication.name))")
     public void delete(@PathVariable Long id) {
         this.productService.delete(id);
     }
