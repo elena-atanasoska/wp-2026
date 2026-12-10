@@ -1,5 +1,6 @@
 package mk.ukim.finki.wp2026.web.rest;
 
+import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.wp2026.model.Product;
 import mk.ukim.finki.wp2026.model.dto.ProductForm;
 import mk.ukim.finki.wp2026.service.ProductService;
@@ -36,9 +37,9 @@ public class ProductRestController {
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public Product create(@RequestBody ProductForm body) {
+    public Product create(@RequestBody ProductForm body, HttpServletRequest request) {
         return this.productService.create(body.name(), body.price(), body.quantity(), body.level(),
-                body.categoryId(), body.manufacturerId());
+                body.categoryId(), body.manufacturerId(), request.getRemoteUser());
     }
 
     @PutMapping("/{id}")

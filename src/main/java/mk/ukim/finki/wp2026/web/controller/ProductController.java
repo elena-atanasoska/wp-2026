@@ -1,5 +1,6 @@
 package mk.ukim.finki.wp2026.web.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.wp2026.model.Product;
 import mk.ukim.finki.wp2026.model.dto.ProductForm;
 import mk.ukim.finki.wp2026.model.enums.ProductLevel;
@@ -84,10 +85,10 @@ public class ProductController {
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public String createProduct(ProductForm form, Model model) {
+    public String createProduct(ProductForm form, HttpServletRequest request, Model model) {
         try {
             this.productService.create(form.name(), form.price(), form.quantity(), form.level(),
-                    form.categoryId(), form.manufacturerId());
+                    form.categoryId(), form.manufacturerId(), request.getRemoteUser());
         } catch (InvalidArgumentsException e) {
             model.addAttribute("error", e.getMessage());
             model.addAttribute("levels", ProductLevel.values());

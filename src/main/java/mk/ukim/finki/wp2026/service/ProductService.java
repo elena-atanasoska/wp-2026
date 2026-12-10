@@ -11,7 +11,7 @@ public interface ProductService {
 
     Product findById(Long id);
 
-    Product create(String name, Double price, Integer quantity, ProductLevel level, Long categoryId, Long manufacturerId);
+    Product create(String name, Double price, Integer quantity, ProductLevel level, Long categoryId, Long manufacturerId, String ownerUsername);
 
     Product update(Long id, String name, Double price, Integer quantity, ProductLevel level, Long categoryId, Long manufacturerId);
 

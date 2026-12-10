@@ -3,6 +3,7 @@ package mk.ukim.finki.wp2026.service.impl;
 import mk.ukim.finki.wp2026.model.Category;
 import mk.ukim.finki.wp2026.model.Manufacturer;
 import mk.ukim.finki.wp2026.model.Product;
+import mk.ukim.finki.wp2026.model.User;
 import mk.ukim.finki.wp2026.model.enums.ProductLevel;
 import mk.ukim.finki.wp2026.model.exceptions.InvalidArgumentsException;
 import mk.ukim.finki.wp2026.model.exceptions.ProductNotFoundException;
@@ -10,6 +11,7 @@ import mk.ukim.finki.wp2026.repository.ProductRepository;
 import mk.ukim.finki.wp2026.service.CategoryService;
 import mk.ukim.finki.wp2026.service.ManufacturerService;
 import mk.ukim.finki.wp2026.service.ProductService;
+import mk.ukim.finki.wp2026.service.UserService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -26,13 +28,16 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final CategoryService categoryService;
     private final ManufacturerService manufacturerService;
+    private final UserService userService;
 
     public ProductServiceImpl(ProductRepository productRepository,
                               CategoryService categoryService,
-                              ManufacturerService manufacturerService) {
+                              ManufacturerService manufacturerService,
+                              UserService userService) {
         this.productRepository = productRepository;
         this.categoryService = categoryService;
         this.manufacturerService = manufacturerService;
+        this.userService = userService;
     }
 
     @Override
@@ -47,7 +52,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public Product create(String name, Double price, Integer quantity, ProductLevel level, Long categoryId, Long manufacturerId) {
+    public Product create(String name, Double price, Integer quantity, ProductLevel level, Long categoryId, Long manufacturerId, String ownerUsername) {
         if (name == null || name.isBlank() ||
                 price == null ||
                 quantity == null ||
@@ -67,8 +72,10 @@ public class ProductServiceImpl implements ProductService {
 
         Category category = this.categoryService.findById(categoryId);
         Manufacturer manufacturer = this.manufacturerService.findById(manufacturerId);
+        // The logged-in user who adds the product becomes its owner
+        User owner = this.userService.findByUsername(ownerUsername);
 
-        Product product = new Product(name, price, quantity, level, category, manufacturer);
+        Product product = new Product(name, price, quantity, level, category, manufacturer, owner);
 
         return this.productRepository.save(product);
     }

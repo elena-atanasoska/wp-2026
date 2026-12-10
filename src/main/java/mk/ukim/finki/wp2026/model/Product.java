@@ -35,6 +35,10 @@ public class Product {
     @ManyToOne
     private Manufacturer manufacturer;
 
+    // The user who added the product. A SELLER can change only their own products.
+    @ManyToOne
+    private User owner;
+
     // Soft delete: an inactive product stays in the database, but can't be added to a cart.
     // @ColumnDefault lets "update" add the column to a table that already has rows (prod).
     @ColumnDefault("true")
@@ -47,5 +51,10 @@ public class Product {
         this.level = level;
         this.category = category;
         this.manufacturer = manufacturer;
+    }
+
+    public Product(String name, Double price, Integer quantity, ProductLevel level, Category category, Manufacturer manufacturer, User owner) {
+        this(name, price, quantity, level, category, manufacturer);
+        this.owner = owner;
     }
 }

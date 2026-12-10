@@ -4,6 +4,7 @@ import mk.ukim.finki.wp2026.model.User;
 import mk.ukim.finki.wp2026.model.enums.Role;
 import mk.ukim.finki.wp2026.model.exceptions.InvalidArgumentsException;
 import mk.ukim.finki.wp2026.model.exceptions.PasswordsDoNotMatchException;
+import mk.ukim.finki.wp2026.model.exceptions.UserNotFoundException;
 import mk.ukim.finki.wp2026.model.exceptions.UsernameAlreadyExistsException;
 import mk.ukim.finki.wp2026.repository.UserRepository;
 import mk.ukim.finki.wp2026.service.UserService;
@@ -20,6 +21,12 @@ public class UserServiceImpl implements UserService {
     public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public User findByUsername(String username) {
+        return this.userRepository.findByUsernameIgnoreCase(username)
+                .orElseThrow(() -> new UserNotFoundException(username));
     }
 
     @Override

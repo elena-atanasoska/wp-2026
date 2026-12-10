@@ -1,5 +1,6 @@
 package mk.ukim.finki.wp2026.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -25,7 +26,9 @@ public class User implements UserDetails {
     @Id
     private String username;
 
-    // A BCrypt hash, never the password itself
+    // A BCrypt hash, never the password itself.
+    // @JsonIgnore: the REST API returns products with their owner, and the hash must not be in the JSON.
+    @JsonIgnore
     private String password;
 
     private String name;

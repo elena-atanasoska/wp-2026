@@ -60,6 +60,7 @@
                 <th scope="col">Level</th>
                 <th scope="col">Manufacturer</th>
                 <th scope="col">Category</th>
+                <th scope="col">Owner</th>
                 <th scope="col">Status</th>
                 <th scope="col" class="text-end">Actions</th>
             </tr>
@@ -73,6 +74,7 @@
                 <td th:text="${product.level}"></td>
                 <td th:text="${product.manufacturer?.name ?: 'No manufacturer'}"></td>
                 <td th:text="${product.category?.name ?: 'No category'}"></td>
+                <td th:text="${product.owner?.username ?: 'No owner'}"></td>
                 <td>
                     <span class="badge" th:classappend="${product.active} ? 'text-bg-success' : 'text-bg-secondary'"
                           th:text="${product.active} ? 'ACTIVE' : 'INACTIVE'"></span>

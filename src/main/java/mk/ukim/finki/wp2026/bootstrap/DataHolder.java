@@ -40,21 +40,26 @@ public class DataHolder {
             this.manufacturerRepository.save(new Manufacturer("Amazon", "USA"));
         }
 
-        if (this.productRepository.count() == 0) {
-            Category clothes = this.categoryRepository.findByName("Clothes").orElseThrow();
-            Manufacturer nike = this.manufacturerRepository.findByName("Nike").orElseThrow();
-
-            this.productRepository.save(new Product("Sneakers 1", 4300.00, 5, ProductLevel.NORMAL, clothes, nike));
-            this.productRepository.save(new Product("Sneakers 2", 6300.00, 5, ProductLevel.SILVER, clothes, nike));
-            this.productRepository.save(new Product("Sneakers 3", 2500.00, 10, ProductLevel.DISCOUNT, clothes, nike));
-        }
-
         // The passwords are stored as BCrypt hashes. These are the users who can log in.
+        // The users come before the products, because a product has an owner.
         if (this.userRepository.count() == 0) {
             this.userRepository.save(new User("elena.atanasoska", this.passwordEncoder.encode("ea"), "Elena", "Atanasoska", Role.ROLE_USER));
             this.userRepository.save(new User("darko.sasanski", this.passwordEncoder.encode("ds"), "Darko", "Sasanski", Role.ROLE_USER));
             this.userRepository.save(new User("bojana.marojevikj", this.passwordEncoder.encode("bm"), "Bojana", "Marojevikj", Role.ROLE_USER));
+            this.userRepository.save(new User("seller1", this.passwordEncoder.encode("seller1"), "Seller", "One", Role.ROLE_SELLER));
+            this.userRepository.save(new User("seller2", this.passwordEncoder.encode("seller2"), "Seller", "Two", Role.ROLE_SELLER));
             this.userRepository.save(new User("admin", this.passwordEncoder.encode("admin"), "Admin", "Admin", Role.ROLE_ADMIN));
+        }
+
+        if (this.productRepository.count() == 0) {
+            Category clothes = this.categoryRepository.findByName("Clothes").orElseThrow();
+            Manufacturer nike = this.manufacturerRepository.findByName("Nike").orElseThrow();
+            User seller1 = this.userRepository.findById("seller1").orElseThrow();
+            User seller2 = this.userRepository.findById("seller2").orElseThrow();
+
+            this.productRepository.save(new Product("Sneakers 1", 4300.00, 5, ProductLevel.NORMAL, clothes, nike, seller1));
+            this.productRepository.save(new Product("Sneakers 2", 6300.00, 5, ProductLevel.SILVER, clothes, nike, seller1));
+            this.productRepository.save(new Product("Sneakers 3", 2500.00, 10, ProductLevel.DISCOUNT, clothes, nike, seller2));
         }
     }
 }
