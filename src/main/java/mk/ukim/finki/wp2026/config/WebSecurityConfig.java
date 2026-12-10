@@ -7,11 +7,6 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -19,10 +14,10 @@ import org.springframework.security.web.SecurityFilterChain;
 // Turns on @PreAuthorize on controller (and service) methods
 @EnableMethodSecurity
 public class WebSecurityConfig {
-    private final PasswordEncoder passwordEncoder;
+    private final CustomUsernamePasswordAuthenticationProvider authenticationProvider;
 
-    public WebSecurityConfig(PasswordEncoder passwordEncoder) {
-        this.passwordEncoder = passwordEncoder;
+    public WebSecurityConfig(CustomUsernamePasswordAuthenticationProvider authenticationProvider) {
+        this.authenticationProvider = authenticationProvider;
     }
 
     // Which URLs are public, which need a login, and how login and logout work
@@ -60,36 +55,40 @@ public class WebSecurityConfig {
                 // A logged-in user without the right role (403) sees our page instead of the default error page
                 .exceptionHandling(exceptions -> exceptions
                         .accessDeniedPage("/access-denied")
-                );
+                )
+                // The login form is checked by our provider: the users table and the PasswordEncoder
+                .authenticationProvider(this.authenticationProvider);
 
         return http.build();
     }
 
-    // The users who can log in, kept in memory. The passwords are stored as BCrypt hashes.
-    // The same usernames exist in the users table (DataHolder), because the shopping cart belongs to a User.
-    @Bean
-    public UserDetailsService userDetailsService() {
-        UserDetails elena = User.builder()
-                .username("elena.atanasoska")
-                .password(this.passwordEncoder.encode("ea"))
-                .roles("USER")
-                .build();
-        UserDetails darko = User.builder()
-                .username("darko.sasanski")
-                .password(this.passwordEncoder.encode("ds"))
-                .roles("USER")
-                .build();
-        UserDetails bojana = User.builder()
-                .username("bojana.marojevikj")
-                .password(this.passwordEncoder.encode("bm"))
-                .roles("USER")
-                .build();
-        UserDetails admin = User.builder()
-                .username("admin")
-                .password(this.passwordEncoder.encode("admin"))
-                .roles("ADMIN")
-                .build();
-
-        return new InMemoryUserDetailsManager(elena, darko, bojana, admin);
-    }
+    // Exercise 8: the users kept in memory. Replaced in Exercise 9 by the users table
+    // (UserService + CustomUsernamePasswordAuthenticationProvider), so the method is commented out.
+    // To use it again: inject the PasswordEncoder, import Spring's User (not our model.User),
+    // UserDetails, UserDetailsService and InMemoryUserDetailsManager, and remove .authenticationProvider(...).
+//    @Bean
+//    public UserDetailsService userDetailsService() {
+//        UserDetails elena = User.builder()
+//                .username("elena.atanasoska")
+//                .password(this.passwordEncoder.encode("ea"))
+//                .roles("USER")
+//                .build();
+//        UserDetails darko = User.builder()
+//                .username("darko.sasanski")
+//                .password(this.passwordEncoder.encode("ds"))
+//                .roles("USER")
+//                .build();
+//        UserDetails bojana = User.builder()
+//                .username("bojana.marojevikj")
+//                .password(this.passwordEncoder.encode("bm"))
+//                .roles("USER")
+//                .build();
+//        UserDetails admin = User.builder()
+//                .username("admin")
+//                .password(this.passwordEncoder.encode("admin"))
+//                .roles("ADMIN")
+//                .build();
+//
+//        return new InMemoryUserDetailsManager(elena, darko, bojana, admin);
+//    }
 }

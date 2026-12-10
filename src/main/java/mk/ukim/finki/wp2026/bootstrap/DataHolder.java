@@ -7,11 +7,13 @@ import mk.ukim.finki.wp2026.model.Manufacturer;
 import mk.ukim.finki.wp2026.model.Product;
 import mk.ukim.finki.wp2026.model.User;
 import mk.ukim.finki.wp2026.model.enums.ProductLevel;
+import mk.ukim.finki.wp2026.model.enums.Role;
 import mk.ukim.finki.wp2026.repository.CategoryRepository;
 import mk.ukim.finki.wp2026.repository.ManufacturerRepository;
 import mk.ukim.finki.wp2026.repository.ProductRepository;
 import mk.ukim.finki.wp2026.repository.UserRepository;
 import org.springframework.context.annotation.Profile;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -22,6 +24,7 @@ public class DataHolder {
     private final ManufacturerRepository manufacturerRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @PostConstruct
     public void init() {
@@ -46,11 +49,12 @@ public class DataHolder {
             this.productRepository.save(new Product("Sneakers 3", 2500.00, 10, ProductLevel.DISCOUNT, clothes, nike));
         }
 
+        // The passwords are stored as BCrypt hashes. These are the users who can log in.
         if (this.userRepository.count() == 0) {
-            this.userRepository.save(new User("elena.atanasoska", "ea", "Elena", "Atanasoska"));
-            this.userRepository.save(new User("darko.sasanski", "ds", "Darko", "Sasanski"));
-            this.userRepository.save(new User("bojana.marojevikj", "bm", "Bojana", "Marojevikj"));
-            this.userRepository.save(new User("admin", "admin", "Admin", "Admin"));
+            this.userRepository.save(new User("elena.atanasoska", this.passwordEncoder.encode("ea"), "Elena", "Atanasoska", Role.ROLE_USER));
+            this.userRepository.save(new User("darko.sasanski", this.passwordEncoder.encode("ds"), "Darko", "Sasanski", Role.ROLE_USER));
+            this.userRepository.save(new User("bojana.marojevikj", this.passwordEncoder.encode("bm"), "Bojana", "Marojevikj", Role.ROLE_USER));
+            this.userRepository.save(new User("admin", this.passwordEncoder.encode("admin"), "Admin", "Admin", Role.ROLE_ADMIN));
         }
     }
 }

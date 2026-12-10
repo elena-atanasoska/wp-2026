@@ -16,4 +16,6 @@ public interface UserRepository extends JpaRepository<User, String> {
     @Query("select u from User u where lower(u.username) = lower(:username) and u.password = :password")
     Optional<User> findByUsernameIgnoreCaseAndPassword(@Param("username") String username,
                                                        @Param("password") String password);
+
+    Optional<User> findByUsernameIgnoreCase(String username);
 }
